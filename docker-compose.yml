@@ -1,0 +1,38 @@
+version: '3.8'
+services:
+  db:
+    image: mysql:8.0
+    container_name: customer-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: UPTC2025
+      MYSQL_DATABASE: customer
+      # Do not set MYSQL_USER=root (entrypoint rejects it). If you need a non-root app user,
+      # set MYSQL_USER to a different username and MYSQL_PASSWORD accordingly.
+    ports:
+      - "3307:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build: .
+    container_name: customer-app
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      - SPRING_PROFILES_ACTIVE=mysql
+      - SPRING_DATASOURCE_URL=jdbc:mysql://db:3306/customer?allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=UTC
+      - SPRING_DATASOURCE_USERNAME=root
+      - SPRING_DATASOURCE_PASSWORD=UPTC2025
+    ports:
+      - "8080:8080"
+
+volumes:
+  db_data:
