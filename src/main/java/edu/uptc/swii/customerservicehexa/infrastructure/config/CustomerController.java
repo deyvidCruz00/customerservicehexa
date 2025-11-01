@@ -49,6 +49,9 @@ public class CustomerController {
 
     @PutMapping("/update/{customerId}")
     public ResponseEntity<Customer> updateCustomer(@PathVariable Integer customerId, @RequestBody Customer updateCustomer){
+        if (updateCustomer == null) {
+            return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+        }
         return customerService.updateCustomer(customerId, updateCustomer)
             .map(customer -> new ResponseEntity<>(customer, HttpStatus.OK))
             .orElse(new ResponseEntity<>(HttpStatus.NOT_FOUND));

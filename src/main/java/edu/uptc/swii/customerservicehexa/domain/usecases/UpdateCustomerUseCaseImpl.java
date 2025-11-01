@@ -15,6 +15,11 @@ public class UpdateCustomerUseCaseImpl implements UpdateCustomerUseCase {
 
     @Override
     public Optional<Customer> updateCustomer(Integer id, Customer updateCustomer) {
+        // Ensure the domain model has the correct id before updating
+        if (updateCustomer == null) {
+            return Optional.empty();
+        }
+        updateCustomer.setId(id);
         return customerRepositoryPort.update(updateCustomer);
     }
 }

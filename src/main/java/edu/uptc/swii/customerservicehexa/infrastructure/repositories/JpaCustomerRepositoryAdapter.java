@@ -42,10 +42,13 @@ public class JpaCustomerRepositoryAdapter implements CustomerRepositoryPort {
 
     @Override
     public Optional<Customer> update(Customer customer) {
-        if(jpaCustomerRepository.existsById(customer.getId())) {
+        if (customer == null || customer.getId() == null) {
+            return Optional.empty();
+        }
+        if (jpaCustomerRepository.existsById(customer.getId())) {
             CustomerEntity customerEntity = CustomerEntity.fromDomainModel(customer);
-        CustomerEntity updatedCustomerEntity = jpaCustomerRepository.save(customerEntity);
-        return Optional.of(updatedCustomerEntity.toDomainModel());
+            CustomerEntity updatedCustomerEntity = jpaCustomerRepository.save(customerEntity);
+            return Optional.of(updatedCustomerEntity.toDomainModel());
         }
         return Optional.empty();
     }

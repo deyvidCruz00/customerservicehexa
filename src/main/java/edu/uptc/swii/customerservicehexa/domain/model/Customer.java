@@ -6,6 +6,10 @@ public class Customer {
     private String lastName;
     private String address;
 
+    // Default constructor for JSON deserialization
+    public Customer() {
+    }
+
     public Customer(Integer id, String fistName, String lastName, String address) {
         this.id = id;
         this.fistName = fistName;
